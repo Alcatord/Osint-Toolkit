@@ -1,127 +1,47 @@
-# 🛡 CyberOSINT Toolkit v1.0
+🛡 CyberOSINT Toolkit v1.0
+A comprehensive cybersecurity OSINT toolkit powered by 100% legal and open-source intelligence sources.
 
-أداة استخبارات أمنية شاملة تعتمد على **مصادر مفتوحة وقانونية 100%**.
+🚀 Quick Installation
+# 1. Install dependenciespip install -r requirements.txt# 2. Launch the web interfacepython web_ui.py# Then open: http://127.0.0.1:7000# Or run the CLIpython main.py --ui
 
----
+📦 Project Structure
+cyberosint/├── main.py              ← Main CLI (4 modes)├── web_ui.py            ← Web interface├── config.py            ← Settings & API keys├── requirements.txt└── modules/    ├── ip_intel.py      ← IP intelligence    ├── domain_intel.py  ← Domain intelligence    ├── email_intel.py   ← Email intelligence    └── url_intel.py     ← URL intelligence
 
-## 🚀 التثبيت السريع
+🔍 Modes & Data Sources
+1. IP Intelligence
+SourceDataFree?ipinfo.ioLocation, ISP, timezone✅ip-api.comDetailed IP info, proxy detection✅BGPView.ioASN, BGP, prefixes✅Reverse DNSSocket lookup✅AbuseIPDBAbuse reputation score✅ (Optional API key)
 
-```bash
-# 1. تثبيت المكتبات
-pip install -r requirements.txt
+2. Domain Intelligence
+SourceDataFree?python-whoisFull WHOIS records✅HackerTargetDNS records (A, MX, NS, TXT)✅crt.shSubdomains & SSL certificates✅HTTP headersTechnology fingerprinting✅socketIP resolution & reverse DNS✅
 
-# 2. تشغيل واجهة الويب
-python web_ui.py
-# ثم افتح: http://127.0.0.1:7000
+3. Email Intelligence
+SourceDataFree?GravatarProfile image & linked accounts✅GitHub APIPublic repositories/profiles✅Keybase APILinked identities✅25+ platform probesAccount existence checks✅DuckDuckGoPublic search results✅HIBPData breach exposureOptional API key
 
-# أو تشغيل CLI
-python main.py --ui
-```
+4. URL Intelligence
+SourceDataFree?HTTP requestsHeaders, redirects, status✅SSL socketFull SSL certificate details✅urlscan.ioHistorical scan records✅Header analysisSecurity grading (A–F)✅Tech fingerprintingServer, framework, CDN✅
 
----
+⌨️ CLI Usage Examples
+# IP lookuppython main.py --ip 8.8.8.8python main.py --ip 1.1.1.1 --output report.json# Domain lookuppython main.py --domain google.compython main.py --domain example.com --quiet# Email lookuppython main.py --email user@example.com# URL analysispython main.py --url https://example.com# Interactive modepython main.py# Web interfacepython main.py --ui
 
-## 📦 هيكل المشروع
+🔑 Optional API Keys
+# config.pyHIBP_API_KEY   = ""   # haveibeenpwned.com API (~$3.5/month)GITHUB_TOKEN   = ""   # github.com/settings/tokens (Free)ABUSEIPDB_KEY  = ""   # abuseipdb.com (Free)SHODAN_API_KEY = ""   # shodan.io (Limited free tier)VIRUSTOTAL_KEY = ""   # virustotal.com (Free)
+The toolkit works without any API keys.
+API keys simply improve the depth and quality of results.
 
-```
-cyberosint/
-├── main.py              ← CLI الرئيسي (4 أوضاع)
-├── web_ui.py            ← واجهة الويب
-├── config.py            ← الإعدادات ومفاتيح API
-├── requirements.txt
-└── modules/
-    ├── ip_intel.py      ← تحليل IP
-    ├── domain_intel.py  ← تحليل النطاقات
-    ├── email_intel.py   ← تحليل البريد
-    └── url_intel.py     ← تحليل المواقع
-```
+⚖️ Legal & Ethical Notice
 
----
 
-## 🔍 الأوضاع والمصادر
+✅ All sources are public and open-source
 
-### 1. IP Intelligence
-| المصدر | البيانات | مجاني؟ |
-|--------|----------|--------|
-| ipinfo.io | موقع، ISP، timezone | ✅ |
-| ip-api.com | تفاصيل شاملة، proxy detection | ✅ |
-| BGPView.io | ASN، BGP، prefixes | ✅ |
-| Reverse DNS | socket lookup | ✅ |
-| AbuseIPDB | نقاط الإساءة | ✅ (مفتاح اختياري) |
 
-### 2. Domain Intelligence
-| المصدر | البيانات | مجاني؟ |
-|--------|----------|--------|
-| python-whois | WHOIS كامل | ✅ |
-| HackerTarget | DNS records (A,MX,NS,TXT) | ✅ |
-| crt.sh | Subdomains + SSL certs | ✅ |
-| HTTP headers | Tech fingerprinting | ✅ |
-| socket | IP resolution, rDNS | ✅ |
+✅ No data is stored
 
-### 3. Email Intelligence
-| المصدر | البيانات | مجاني؟ |
-|--------|----------|--------|
-| Gravatar | صورة + حسابات مرتبطة | ✅ |
-| GitHub API | ملفات عامة | ✅ |
-| Keybase API | هويات مرتبطة | ✅ |
-| 25+ platform probes | HEAD requests | ✅ |
-| DuckDuckGo | روابط عامة | ✅ |
-| HIBP | خروقات البيانات | مفتاح اختياري |
 
-### 4. URL Intelligence
-| المصدر | البيانات | مجاني؟ |
-|--------|----------|--------|
-| HTTP request | headers, redirects, status | ✅ |
-| SSL socket | شهادة SSL كاملة | ✅ |
-| urlscan.io | سجل الفحوصات السابقة | ✅ |
-| Header analysis | Security score A-F | ✅ |
-| Tech fingerprinting | Server, framework, CDN | ✅ |
+✅ Intended for cybersecurity research and educational purposes only
 
----
 
-## ⌨️ CLI - أمثلة الاستخدام
+❌ Do not use it to track individuals without consent
 
-```bash
-# IP
-python main.py --ip 8.8.8.8
-python main.py --ip 1.1.1.1 --output report.json
 
-# Domain
-python main.py --domain google.com
-python main.py --domain example.com --quiet
+❌ Do not scan or target systems you do not own or have permission to test
 
-# Email
-python main.py --email user@example.com
-
-# URL
-python main.py --url https://example.com
-
-# تشغيل تفاعلي
-python main.py
-
-# واجهة الويب
-python main.py --ui
-```
-
----
-
-## 🔑 مفاتيح API (اختيارية)
-
-```python
-# config.py
-HIBP_API_KEY   = ""   # haveibeenpwned.com/API/Key  (~$3.5/شهر)
-GITHUB_TOKEN   = ""   # github.com/settings/tokens   (مجاني)
-ABUSEIPDB_KEY  = ""   # abuseipdb.com                (مجاني)
-SHODAN_API_KEY = ""   # shodan.io                    (مجاني محدود)
-VIRUSTOTAL_KEY = ""   # virustotal.com               (مجاني)
-```
-**الأداة تعمل بدون أي مفاتيح.** المفاتيح تحسّن النتائج فقط.
-
----
-
-## ⚖️ القانون والأخلاقيات
-
-- ✅ جميع المصادر **عامة ومفتوحة**
-- ✅ لا يتم تخزين أي بيانات
-- ✅ للتعلم والبحث الأمني فقط
-- ❌ لا تستخدمها لتتبع أشخاص بدون إذن
-- ❌ لا تستخدمها لفحص أنظمة لا تملكها
