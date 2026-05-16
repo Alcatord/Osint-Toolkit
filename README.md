@@ -13,7 +13,7 @@ A comprehensive cybersecurity OSINT toolkit powered by **100% legal and open-sou
 
 ## 🚀 Quick Installation
 
-```bash
+```bash 
 # 1. Install dependencies
 pip install -r requirements.txt
 
@@ -132,7 +132,7 @@ SHODAN_API_KEY = ""   # shodan.io (Limited free tier)
 VIRUSTOTAL_KEY = ""   # virustotal.com (Free)
 ```
 
-**The toolkit works without any API keys.**  
+**The toolkit works without any API keys**  
 API keys simply improve the depth and quality of results.
 
 ---
